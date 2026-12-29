@@ -21,6 +21,12 @@
     ],
     "packages": [
         {
+            "name": "cat.kittyn.avatar-builder",
+            "releases": [
+                "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.1.1/cat.kittyn.avatar-builder-0.1.1.zip"
+            ]
+        },
+        {
             "name": "cat.kittyn.comfi-hierarchy",
             "releases": [
                 "https://github.com/kittynXR/comfi-hierarchy/releases/download/v1.2.3/cat.kittyn.comfi-hierarchy-1.2.3.zip",

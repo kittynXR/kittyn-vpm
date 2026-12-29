@@ -4,14 +4,19 @@ Welcome to the official VPM (VRChat Package Manager) repository for Kittyn's VRC
 
 ## 🎮 Available Packages
 
+### 🐱 KAT — Kitty Avatar Toolkit (Early Access)
+Toggles, looks, faces, light and uploads for VRChat avatars, in one window. Needs Unity 6000.0.67f1 or newer
+- **Repository**: [kittynXR/kittyn-vpm](https://github.com/kittynXR/kittyn-vpm)
+- **Latest Version**: v0.1.1
+
 ### cátte — Comfi Hierarchy
 QoL Hierarchy UI for VRChat Creators — Customizable
 - **Repository**: [kittynXR/comfi-hierarchy](https://github.com/kittynXR/comfi-hierarchy)
-- **Latest Version**: v1.2.1
+- **Latest Version**: v1.2.3
 
-### copycutpaste
-No description available
-- **Repository**: [kittynXR/copycutpaste](https://github.com/kittynXR/copycutpaste)
+### copy-cut-paste
+cátte — Copy Cut Paste: Asset copy/cut/paste functionality for Unity
+- **Repository**: [kittynXR/copy-cut-paste](https://github.com/kittynXR/copy-cut-paste)
 - **Latest Version**: v1.0.2
 
 ### cátte — Enhanced Dynamics
@@ -21,37 +26,37 @@ UI Enhancements for VRChat Dynamics (viewport handles, physics preview)
 
 ### cátte — Immersive Scaler
 Rizz up your immersion! No blender required and non-destructive!
-- **Repository**: [kittynXR/immersive-scaler](https://github.com/kittynXR/immersive-scaler)
-- **Latest Version**: v1.3.1
+- **Repository**: [kittynXR/imscaler](https://github.com/kittynXR/imscaler)
+- **Latest Version**: v1.7.0
 
-### noautogame
-No description available
-- **Repository**: [kittynXR/noautogame](https://github.com/kittynXR/noautogame)
+### no-auto-game
+cátte — NoAutoGame: Prevents Unity Game window from auto-focusing
+- **Repository**: [kittynXR/no-auto-game](https://github.com/kittynXR/no-auto-game)
 - **Latest Version**: v1.0.1
 
-### packageprocessor
-No description available
-- **Repository**: [kittynXR/packageprocessor](https://github.com/kittynXR/packageprocessor)
+### package-processor
+cátte — Package Processor: Import/export filtering tool
+- **Repository**: [kittynXR/package-processor](https://github.com/kittynXR/package-processor)
 - **Latest Version**: v1.0.3
 
-### resethumanoid
-No description available
-- **Repository**: [kittynXR/resethumanoid](https://github.com/kittynXR/resethumanoid)
+### reset-humanoid
+cátte — Reset Humanoid: Simple tool to reset the pose of a humanoid animator
+- **Repository**: [kittynXR/reset-humanoid](https://github.com/kittynXR/reset-humanoid)
 - **Latest Version**: v1.0.3
 
-### selectionhelper
-No description available
-- **Repository**: [kittynXR/selectionhelper](https://github.com/kittynXR/selectionhelper)
+### selection-helper
+cátte — Selection Helper: GameObject selection utilities for Unity
+- **Repository**: [kittynXR/selection-helper](https://github.com/kittynXR/selection-helper)
 - **Latest Version**: v1.2.6
 
-### vrcprocessor
-No description available
-- **Repository**: [kittynXR/vrcprocessor](https://github.com/kittynXR/vrcprocessor)
+### vrc-processor
+cátte — VRC Processor: VRChat avatar import processor
+- **Repository**: [kittynXR/vrc-processor](https://github.com/kittynXR/vrc-processor)
 - **Latest Version**: v1.0.3
 
-### vrcsdkplus
-No description available
-- **Repository**: [kittynXR/vrcsdkplus](https://github.com/kittynXR/vrcsdkplus)
+### vrcsdk-plus
+cátte — VRCSDK+: Enhanced VRChat SDK inspectors
+- **Repository**: [kittynXR/vrcsdk-plus](https://github.com/kittynXR/vrcsdk-plus)
 - **Latest Version**: v1.6.1
 
 ## 📦 How to Add to VCC

@@ -26,8 +26,11 @@ function makeRequest(url) {
   });
 }
 
-// Extract repository name from package name using the pattern cat.kittyn.repo-name
-function getRepositoryName(packageName) {
+// The repository the newest release is downloaded from; only without one, guess it from the package name
+function getRepositoryName(packageName, releases) {
+  const fromRelease = releases?.[0]?.match(/github\.com\/([^/]+\/[^/]+)\/releases\//);
+  if (fromRelease) return fromRelease[1];
+
   // Handle the standard pattern: cat.kittyn.repo-name -> kittynXR/repo-name
   if (packageName.startsWith('cat.kittyn.')) {
     const repoName = packageName.replace('cat.kittyn.', '');
@@ -44,7 +47,7 @@ function getLatestVersion(releases) {
   if (!releases || releases.length === 0) return 'Unknown';
   
   // Extract version from URL (e.g., "v1.0.3" from release URL)
-  const versionMatch = releases[0].match(/\/v?(\d+\.\d+\.\d+)\//);
+  const versionMatch = releases[0].match(/v?(\d+\.\d+\.\d+)\//);
   return versionMatch ? `v${versionMatch[1]}` : 'Unknown';
 }
 
@@ -77,6 +80,10 @@ async function fetchPackageMetadata(repoName) {
 // Enhanced package metadata with known information
 function getEnhancedPackageInfo(packageName) {
   const enhancedInfo = {
+    'cat.kittyn.avatar-builder': {
+      displayName: '🐱 KAT — Kitty Avatar Toolkit (Early Access)',
+      description: 'Toggles, looks, faces, light and uploads for VRChat avatars, in one window. Needs Unity 6000.0.67f1 or newer'
+    },
     'cat.kittyn.comfi-hierarchy': {
       displayName: 'cátte — Comfi Hierarchy',
       description: 'QoL Hierarchy UI for VRChat Creators — Customizable'
@@ -103,7 +110,7 @@ async function generatePackagesSection(packages) {
   for (const pkg of packages) {
     console.log(`Processing package: ${pkg.name}`);
     
-    const repoName = getRepositoryName(pkg.name);
+    const repoName = getRepositoryName(pkg.name, pkg.releases);
     const enhancedInfo = getEnhancedPackageInfo(pkg.name);
     const latestVersion = getLatestVersion(pkg.releases);
     

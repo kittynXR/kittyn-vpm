@@ -1,267 +1,99 @@
-import { baseLayerLuminance, StandardLuminance } from 'https://unpkg.com/@fluentui/web-components@2.6.1';
+// The page works without this file: it adds copying, search, the details box and the bubbles.
+const byId = id => document.getElementById(id);
+const cards = [...document.querySelectorAll('[data-package]')];
 
-const LISTING_URL = "{{ listingInfo.Url }}";
+// What VCC reads, so the details are always the listing's own.
+const listing = fetch('index.json').then(r => r.json()).then(l => l.packages).catch(() => null);
 
-const PACKAGES = {
-{{~ for package in packages ~}}
-  "{{ package.Name }}": {
-    name: "{{ package.Name }}",
-    displayName: "{{ if package.DisplayName; package.DisplayName; end; }}",
-    description: "{{ if package.Description; package.Description; end; }}",
-    version: "{{ package.Version }}",
-    author: {
-      name: "{{ if package.Author.Name; package.Author.Name; end; }}",
-      url: "{{ if package.Author.Url; package.Author.Url; end; }}",
-    },
-    dependencies: {
-      {{~ for dependency in package.Dependencies ~}}
-        "{{ dependency.Name }}": "{{ dependency.Version }}",
-      {{~ end ~}}
-    },
-    keywords: [
-      {{~ for keyword in package.Keywords ~}}
-        "{{ keyword }}",
-      {{~ end ~}}
-    ],
-    license: "{{ package.License }}",
-    licensesUrl: "{{ package.LicensesUrl }}",
-  },
-{{~ end ~}}
+const numbers = v => v.split(/[.+-]/).map(n => (/^\d+$/.test(n) ? Number(n) : -1));
+const newestFirst = versions => Object.values(versions).sort((a, b) => {
+  const [x, y] = [numbers(a.version), numbers(b.version)];
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (y[i] ?? 0) - (x[i] ?? 0);
+  return 0;
+});
+const unityOf = p => (p.unity ? `Unity ${p.unity}${p.unityRelease ? '.' + p.unityRelease : ''} or newer` : '');
+
+const add = (parent, tag, text, href) => {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (href) element.href = href;
+  parent.append(element);
+  return element;
 };
 
-const setTheme = () => {
-  const isDarkTheme = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
-  if (isDarkTheme()) {
-    baseLayerLuminance.setValueFor(document.documentElement, StandardLuminance.DarkMode);
-  } else {
-    baseLayerLuminance.setValueFor(document.documentElement, StandardLuminance.LightMode);
+listing.then(packages => {
+  if (!packages) return;
+  for (const card of cards) {
+    const tag = card.querySelector('[data-unity]');
+    const found = packages[card.dataset.package];
+    const unity = found && unityOf(newestFirst(found.versions)[0]);
+    if (tag && unity) {
+      tag.textContent = unity;
+      tag.hidden = false;
+    }
   }
+});
+
+for (const button of document.querySelectorAll('[data-details]'))
+  button.addEventListener('click', async () => {
+    const id = button.closest('[data-package]').dataset.package;
+    const found = (await listing)?.[id];
+    if (!found) return;
+    const versions = newestFirst(found.versions);
+    const p = versions[0];
+    byId('detailsName').textContent = p.displayName ?? id;
+    byId('detailsId').textContent = id;
+    byId('detailsAbout').textContent = p.description ?? '';
+    const facts = byId('detailsFacts');
+    facts.replaceChildren();
+    const fact = (name, value, href) => {
+      if (!value) return;
+      add(facts, 'dt', name);
+      const place = add(facts, 'dd', href ? '' : value);
+      if (href) add(place, 'a', value, href);
+    };
+    fact('Needs', [unityOf(p), ...Object.entries(p.vpmDependencies ?? {}).map(([n, v]) => `${n} ${v}`)].filter(Boolean).join('\n'));
+    fact('Licence', p.license, p.licensesUrl);
+    fact('Guide', p.documentationUrl && 'Read it', p.documentationUrl);
+    fact('Changes', p.changelogUrl && "What's new", p.changelogUrl);
+    const list = byId('detailsVersions');
+    list.replaceChildren();
+    for (const v of versions) add(add(list, 'li', ''), 'a', `v${v.version}`, v.url);
+    byId('details').showModal();
+  });
+
+byId('details').addEventListener('click', e => {
+  if (e.target === e.currentTarget) e.currentTarget.close(); // a click beside the box
+});
+
+byId('copyUrl').addEventListener('click', async () => {
+  const field = byId('listingUrl');
+  field.select();
+  try { await navigator.clipboard.writeText(field.value); } catch { document.execCommand('copy'); }
+  byId('copyUrl').textContent = 'Copied';
+  setTimeout(() => { byId('copyUrl').textContent = 'Copy'; }, 1500);
+});
+
+byId('search').addEventListener('input', e => {
+  const words = e.target.value.trim().toLowerCase();
+  let shown = 0;
+  for (const card of cards.filter(c => c.parentElement.id === 'packages')) {
+    card.hidden = !(card.textContent + card.dataset.package).toLowerCase().includes(words);
+    if (!card.hidden) shown++;
+  }
+  byId('none').hidden = shown > 0;
+});
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const bubble = () => {
+    if (document.hidden) return;
+    const b = document.createElement('i');
+    const size = Math.random() * 60 + 20;
+    b.className = Math.random() < 0.5 ? 'pink' : '';
+    b.style.cssText = `width:${size}px;height:${size}px;left:${Math.random() * 100}%;--drift:${(Math.random() - 0.5) * 200}px;animation-duration:${Math.random() * 6 + 10}s`;
+    b.addEventListener('animationend', () => b.remove());
+    byId('bubbles').append(b);
+  };
+  for (let i = 0; i < 8; i++) setTimeout(bubble, i * 250);
+  setInterval(bubble, 900);
 }
-
-const createBubble = () => {
-  const bubble = document.createElement('div');
-  const isPink = Math.random() < 0.5;
-  bubble.className = isPink ? 'bubble bubble-pink' : 'bubble';
-  
-  const size = Math.random() * 60 + 20;
-  const startX = Math.random() * window.innerWidth;
-  const endX = startX + (Math.random() - 0.5) * 200;
-  const duration = Math.random() * 6 + 10;
-  const delay = Math.random() * 4;
-  
-  bubble.style.width = `${size}px`;
-  bubble.style.height = `${size}px`;
-  bubble.style.left = `${startX}px`;
-  bubble.style.setProperty('--start-x', '0px');
-  bubble.style.setProperty('--end-x', `${endX - startX}px`);
-  bubble.style.setProperty('--duration', `${duration}s`);
-  bubble.style.setProperty('--delay', `${delay}s`);
-  
-  const bubbleContainer = document.getElementById('bubbleContainer');
-  bubbleContainer.appendChild(bubble);
-  
-  setTimeout(() => {
-    bubble.remove();
-  }, (duration + delay) * 1000);
-};
-
-const initBubbles = () => {
-  setInterval(createBubble, 800);
-  for (let i = 0; i < 10; i++) {
-    setTimeout(createBubble, i * 200);
-  }
-};
-
-(() => {
-  setTheme();
-
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-    setTheme();
-  });
-
-  initBubbles();
-
-  const packageGrid = document.getElementById('packageGrid');
-
-  const searchInput = document.getElementById('searchInput');
-  searchInput.addEventListener('input', ({ target: { value = '' }}) => {
-    const items = packageGrid.querySelectorAll('fluent-data-grid-row[row-type="default"]');
-    items.forEach(item => {
-      if (value === '') {
-        item.style.display = 'grid';
-        return;
-      }
-      if (
-        item.dataset?.packageName?.toLowerCase()?.includes(value.toLowerCase()) ||
-        item.dataset?.packageId?.toLowerCase()?.includes(value.toLowerCase())
-      ) {
-        item.style.display = 'grid';
-      } else {
-        item.style.display = 'none';
-      }
-    });
-  });
-
-  const urlBarHelpButton = document.getElementById('urlBarHelp');
-  const addListingToVccHelp = document.getElementById('addListingToVccHelp');
-  urlBarHelpButton.addEventListener('click', () => {
-    addListingToVccHelp.hidden = false;
-  });
-  const addListingToVccHelpClose = document.getElementById('addListingToVccHelpClose');
-  addListingToVccHelpClose.addEventListener('click', () => {
-    addListingToVccHelp.hidden = true;
-  });
-
-  const vccListingInfoUrlFieldCopy = document.getElementById('vccListingInfoUrlFieldCopy');
-  vccListingInfoUrlFieldCopy.addEventListener('click', () => {
-    const vccUrlField = document.getElementById('vccListingInfoUrlField');
-    vccUrlField.select();
-    navigator.clipboard.writeText(vccUrlField.value);
-    vccUrlFieldCopy.appearance = 'accent';
-    setTimeout(() => {
-      vccUrlFieldCopy.appearance = 'neutral';
-    }, 1000);
-  });
-
-  const vccAddRepoButton = document.getElementById('vccAddRepoButton');
-  vccAddRepoButton.addEventListener('click', () => window.location.assign(`vcc://vpm/addRepo?url=${encodeURIComponent(LISTING_URL)}`));
-
-  const vccUrlFieldCopy = document.getElementById('vccUrlFieldCopy');
-  vccUrlFieldCopy.addEventListener('click', () => {
-    const vccUrlField = document.getElementById('vccUrlField');
-    vccUrlField.select();
-    navigator.clipboard.writeText(vccUrlField.value);
-    vccUrlFieldCopy.appearance = 'accent';
-    setTimeout(() => {
-      vccUrlFieldCopy.appearance = 'neutral';
-    }, 1000);
-  });
-
-  const rowMoreMenu = document.getElementById('rowMoreMenu');
-  const hideRowMoreMenu = e => {
-    if (rowMoreMenu.contains(e.target)) return;
-    document.removeEventListener('click', hideRowMoreMenu);
-    rowMoreMenu.hidden = true;
-  }
-
-  const rowMenuButtons = document.querySelectorAll('.rowMenuButton');
-  rowMenuButtons.forEach(button => {
-    button.addEventListener('click', e => {
-      if (rowMoreMenu?.hidden) {
-        rowMoreMenu.style.top = `${e.clientY + e.target.clientHeight}px`;
-        rowMoreMenu.style.left = `${e.clientX - 120}px`;
-        rowMoreMenu.hidden = false;
-
-        const downloadLink = rowMoreMenu.querySelector('#rowMoreMenuDownload');
-        const downloadListener = () => {
-          window.open(e?.target?.dataset?.packageUrl, '_blank');
-        }
-        downloadLink.addEventListener('change', () => {
-          downloadListener();
-          downloadLink.removeEventListener('change', downloadListener);
-        });
-
-        setTimeout(() => {
-          document.addEventListener('click', hideRowMoreMenu);
-        }, 1);
-      }
-    });
-  });
-
-  const packageInfoModal = document.getElementById('packageInfoModal');
-  const packageInfoModalClose = document.getElementById('packageInfoModalClose');
-  packageInfoModalClose.addEventListener('click', () => {
-    packageInfoModal.hidden = true;
-  });
-
-  // Fluent dialogs use nested shadow-rooted elements, so we need to use JS to style them
-  const modalControl = packageInfoModal.shadowRoot.querySelector('.control');
-  modalControl.style.maxHeight = "90%";
-  modalControl.style.transition = 'height 0.2s ease-in-out';
-  modalControl.style.overflowY = 'hidden';
-
-  const packageInfoName = document.getElementById('packageInfoName');
-  const packageInfoId = document.getElementById('packageInfoId');
-  const packageInfoVersion = document.getElementById('packageInfoVersion');
-  const packageInfoDescription = document.getElementById('packageInfoDescription');
-  const packageInfoAuthor = document.getElementById('packageInfoAuthor');
-  const packageInfoDependencies = document.getElementById('packageInfoDependencies');
-  const packageInfoKeywords = document.getElementById('packageInfoKeywords');
-  const packageInfoLicense = document.getElementById('packageInfoLicense');
-
-  const rowAddToVccButtons = document.querySelectorAll('.rowAddToVccButton');
-  rowAddToVccButtons.forEach((button) => {
-    button.addEventListener('click', () => window.location.assign(`vcc://vpm/addRepo?url=${encodeURIComponent(LISTING_URL)}`));
-  });
-
-  const rowPackageInfoButton = document.querySelectorAll('.rowPackageInfoButton');
-  rowPackageInfoButton.forEach((button) => {
-    button.addEventListener('click', e => {
-      const packageId = e.target.dataset?.packageId;
-      const packageInfo = PACKAGES?.[packageId];
-      if (!packageInfo) {
-        console.error(`Did not find package ${packageId}. Packages available:`, PACKAGES);
-        return;
-      }
-
-      packageInfoName.textContent = packageInfo.displayName;
-      packageInfoId.textContent = packageId;
-      packageInfoVersion.textContent = `v${packageInfo.version}`;
-      packageInfoDescription.textContent = packageInfo.description;
-      packageInfoAuthor.textContent = packageInfo.author.name;
-      packageInfoAuthor.href = packageInfo.author.url;
-
-      if ((packageInfo.keywords?.length ?? 0) === 0) {
-        packageInfoKeywords.parentElement.classList.add('hidden');
-      } else {
-        packageInfoKeywords.parentElement.classList.remove('hidden');
-        packageInfoKeywords.innerHTML = null;
-        packageInfo.keywords.forEach(keyword => {
-          const keywordDiv = document.createElement('div');
-          keywordDiv.classList.add('me-2', 'mb-2', 'badge');
-          keywordDiv.textContent = keyword;
-          packageInfoKeywords.appendChild(keywordDiv);
-        });
-      }
-
-      if (!packageInfo.license?.length && !packageInfo.licensesUrl?.length) {
-        packageInfoLicense.parentElement.classList.add('hidden');
-      } else {
-        packageInfoLicense.parentElement.classList.remove('hidden');
-        packageInfoLicense.textContent = packageInfo.license ?? 'See License';
-        packageInfoLicense.href = packageInfo.licensesUrl ?? '#';
-      }
-
-      packageInfoDependencies.innerHTML = null;
-      Object.entries(packageInfo.dependencies).forEach(([name, version]) => {
-        const depRow = document.createElement('li');
-        depRow.classList.add('mb-2');
-        depRow.textContent = `${name} @ v${version}`;
-        packageInfoDependencies.appendChild(depRow);
-      });
-
-      packageInfoModal.hidden = false;
-
-      setTimeout(() => {
-        const height = packageInfoModal.querySelector('.col').clientHeight;
-        modalControl.style.setProperty('--dialog-height', `${height + 14}px`);
-      }, 1);
-    });
-  });
-
-  const packageInfoVccUrlFieldCopy = document.getElementById('packageInfoVccUrlFieldCopy');
-  packageInfoVccUrlFieldCopy.addEventListener('click', () => {
-    const vccUrlField = document.getElementById('packageInfoVccUrlField');
-    vccUrlField.select();
-    navigator.clipboard.writeText(vccUrlField.value);
-    vccUrlFieldCopy.appearance = 'accent';
-    setTimeout(() => {
-      vccUrlFieldCopy.appearance = 'neutral';
-    }, 1000);
-  });
-
-  const packageInfoListingHelp = document.getElementById('packageInfoListingHelp');
-  packageInfoListingHelp.addEventListener('click', () => {
-    addListingToVccHelp.hidden = false;
-  });
-})();

@@ -27,7 +27,9 @@ No local build commands are required. All changes are tested through GitHub Acti
 ### Directory Structure
 - **/Website/**: Landing page assets (index.html, app.js, styles.css)
   - Content is auto-populated from source.json
-  - Uses Fluent UI web components for UI
+  - Plain HTML, CSS and one small script; index.html and app.js are Scriban templates (package-list-action renders them), so never write two opening braces in app.js
+  - `pinned` at the top of index.html names the package that is always first, in its own card: KAT (cat.kittyn.avatar-builder). The rest come in the action's order (highest version number first)
+  - A package with the keyword `early-access` gets the "Early access" tag; Unity versions are read from index.json in the browser
 - **/.github/workflows/**: Contains build-listing.yml for automated CI/CD
 
 ### Build Pipeline
@@ -52,6 +54,9 @@ Must be enabled with "GitHub Actions" as the source (not "Deploy from a branch")
 - Both are accessible via GitHub Pages after deployment
 
 ## Common Tasks
+
+### Release KAT
+KAT (cat.kittyn.avatar-builder) has no repository of its own: its releases live here, tagged `kat-v<version>`, with the .zip and the .unitypackage named `cat.kittyn.avatar-builder-<version>`. Create the release first, then add the .zip's address as the first of its releases in source.json and push.
 
 ### Update Package Listing
 1. Edit source.json to add/remove packages
