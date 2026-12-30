@@ -14,11 +14,6 @@ Puts patches on an avatar's FBX inside Unity: new blendshapes, reshapes, weights
 - **Repository**: [kittynXR/kittyn-vpm](https://github.com/kittynXR/kittyn-vpm)
 - **Latest Version**: v0.1.0
 
-### 🐾 Karin Face Tracking (Early Access)
-VRChat face tracking and the 52 ARKit names for Karin by Amatousagi (komado). Needs your own copy of Karin
-- **Repository**: [kittynXR/kittyn-vpm](https://github.com/kittynXR/kittyn-vpm)
-- **Latest Version**: v2.0.0
-
 ### cátte — Comfi Hierarchy
 QoL Hierarchy UI for VRChat Creators — Customizable
 - **Repository**: [kittynXR/comfi-hierarchy](https://github.com/kittynXR/comfi-hierarchy)

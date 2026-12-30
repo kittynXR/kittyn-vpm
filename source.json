@@ -43,12 +43,6 @@
             ]
         },
         {
-            "name": "cat.kittyn.karin-face-tracking",
-            "releases": [
-                "https://github.com/kittynXR/kittyn-vpm/releases/download/karin-face-tracking-v2.0.0/cat.kittyn.karin-face-tracking-2.0.0.zip"
-            ]
-        },
-        {
             "name": "cat.kittyn.comfi-hierarchy",
             "releases": [
                 "https://github.com/kittynXR/comfi-hierarchy/releases/download/v1.2.3/cat.kittyn.comfi-hierarchy-1.2.3.zip",
