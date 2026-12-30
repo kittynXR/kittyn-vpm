@@ -23,9 +23,16 @@
         {
             "name": "cat.kittyn.avatar-builder",
             "releases": [
+                "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.2.2/cat.kittyn.avatar-builder-0.2.2.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.2.1/cat.kittyn.avatar-builder-0.2.1.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.2.0/cat.kittyn.avatar-builder-0.2.0.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.1.1/cat.kittyn.avatar-builder-0.1.1.zip"
+            ]
+        },
+        {
+            "name": "cat.kittyn.kiss",
+            "releases": [
+                "https://github.com/kittynXR/kittyn-vpm/releases/download/kiss-v0.1.0/cat.kittyn.kiss-0.1.0.zip"
             ]
         },
         {
