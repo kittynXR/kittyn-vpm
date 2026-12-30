@@ -7,7 +7,7 @@ Welcome to the official VPM (VRChat Package Manager) repository for Kittyn's VRC
 ### 🐱 KAT — Kitty Avatar Toolkit (Early Access)
 Toggles, looks, faces, light and uploads for VRChat avatars, in one window. Needs Unity 6000.0.67f1 or newer
 - **Repository**: [kittynXR/kittyn-vpm](https://github.com/kittynXR/kittyn-vpm)
-- **Latest Version**: v0.2.0
+- **Latest Version**: v0.2.1
 
 ### cátte — Comfi Hierarchy
 QoL Hierarchy UI for VRChat Creators — Customizable
