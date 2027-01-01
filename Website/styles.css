@@ -76,6 +76,13 @@ input {
 .points .wide { grid-column: 1 / -1; }
 .needs { padding: 14px 18px; border-radius: 12px; background: var(--plain); }
 
+.guides { margin-top: 34px; }
+.guides ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 10px 16px; margin-top: 14px; padding: 0; list-style: none; }
+.guides li { display: flex; gap: 10px; padding: 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.guides li a:first-child { flex: 1; color: var(--text); text-decoration: none; }
+.guides li a:first-child:hover { color: var(--pink); }
+.guides b { margin-right: 6px; }
+
 .listhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 40px 0 16px; }
 .listhead input { flex: 0 1 280px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 16px; }

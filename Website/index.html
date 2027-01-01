@@ -66,12 +66,25 @@
       <div class="actions">
         <a class="button primary" href="vcc://vpm/addRepo?url={{ listingInfo.Url | html.url_encode }}">Add to VCC</a>
         <a class="button" href="{{ package.ZipUrl | string.replace ".zip" ".unitypackage" }}">Download .unitypackage</a>
+        <a class="button" href="https://kat.kittyn.cat/">User guide</a>
+        <a class="button" href="https://kat.kittyn.cat/changes/">Patch notes</a>
         <button class="button" type="button" data-details>Details</button>
         <a class="button quiet" href="https://github.com/kittynXR/kittyn-vpm/issues">Report a problem</a>
       </div>
     </article>
     {{~ end ~}}
     {{~ end ~}}
+
+    <nav class="guides" aria-label="User guides">
+      <h2>User guides</h2>
+      <p class="about">In English and Japanese. 日本語のガイドもあります。</p>
+      <ul>
+        <li><a href="https://kat.kittyn.cat/"><b>🐱 KAT</b> toggles, looks, faces, uploads</a> <a href="https://kat.kittyn.cat/ja/" lang="ja">日本語</a></li>
+        <li><a href="https://kiss.kittyn.cat/"><b>💋 KISS</b> the shader, every setting explained</a> <a href="https://kiss.kittyn.cat/ja/" lang="ja">日本語</a></li>
+        <li><a href="https://knead.kittyn.cat/"><b>🐾 KNEAD</b> patches for your avatar's model</a> <a href="https://knead.kittyn.cat/ja/" lang="ja">日本語</a></li>
+        <li><a href="https://kds.kittyn.cat/"><b>🍩 KDS</b> plugs and sockets, part of KAT</a> <a href="https://kds.kittyn.cat/ja/" lang="ja">日本語</a></li>
+      </ul>
+    </nav>
 
     <div class="listhead">
       <h2>More packages</h2>
@@ -93,6 +106,13 @@
           <span class="tag" data-unity hidden></span>
         </div>
         <div class="actions">
+          {{~ if package.Name == "cat.kittyn.kiss" ~}}
+          <a class="button" href="https://kiss.kittyn.cat/">User guide</a>
+          <a class="button" href="https://kiss.kittyn.cat/changes/">Patch notes</a>
+          {{~ else if package.Name == "cat.kittyn.knead" ~}}
+          <a class="button" href="https://knead.kittyn.cat/">User guide</a>
+          <a class="button" href="https://knead.kittyn.cat/changes/">Patch notes</a>
+          {{~ end ~}}
           <button class="button" type="button" data-details>Details</button>
           <a class="button quiet" href="{{ package.ZipUrl }}">Download .zip</a>
         </div>
