@@ -41,7 +41,7 @@ for (const button of document.querySelectorAll('[data-details]'))
     if (!found) return;
     const versions = newestFirst(found.versions);
     const p = versions[0];
-    byId('detailsName').textContent = p.displayName ?? id;
+    byId('detailsName').textContent = (p.displayName ?? id).replace('💋', '🌓'); // KISS up to 0.3.0 has the old icon in its name
     byId('detailsId').textContent = id;
     byId('detailsAbout').textContent = p.description ?? '';
     const facts = byId('detailsFacts');

@@ -80,7 +80,7 @@
       <p class="about">In English and Japanese. 日本語のガイドもあります。</p>
       <ul>
         <li><a href="https://kat.kittyn.cat/"><b>🐱 KAT</b> toggles, looks, faces, uploads</a> <a href="https://kat.kittyn.cat/ja/" lang="ja">日本語</a></li>
-        <li><a href="https://kiss.kittyn.cat/"><b>💋 KISS</b> the shader, every setting explained</a> <a href="https://kiss.kittyn.cat/ja/" lang="ja">日本語</a></li>
+        <li><a href="https://kiss.kittyn.cat/"><b>🌓 KISS</b> the shader, every setting explained</a> <a href="https://kiss.kittyn.cat/ja/" lang="ja">日本語</a></li>
         <li><a href="https://knead.kittyn.cat/"><b>🐾 KNEAD</b> patches for your avatar's model</a> <a href="https://knead.kittyn.cat/ja/" lang="ja">日本語</a></li>
         <li><a href="https://kds.kittyn.cat/"><b>🍩 KDS</b> plugs and sockets, part of KAT</a> <a href="https://kds.kittyn.cat/ja/" lang="ja">日本語</a></li>
       </ul>
@@ -94,7 +94,7 @@
       {{~ for package in packages ~}}
       {{~ if package.Name != pinned ~}}
       <article class="card" data-package="{{ package.Name }}">
-        <h3>{{ if package.DisplayName; package.DisplayName | html.escape; else; package.Name; end }}</h3>
+        <h3>{{ if package.DisplayName; package.DisplayName | string.replace "💋" "🌓" | html.escape; else; package.Name; end }}</h3>
         <p class="about">{{ package.Description | html.escape }}</p>
         <div class="tags">
           {{~ for keyword in package.Keywords ~}}
