@@ -23,6 +23,7 @@
         {
             "name": "cat.kittyn.avatar-builder",
             "releases": [
+                "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.8.0/cat.kittyn.avatar-builder-0.8.0.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.7.1/cat.kittyn.avatar-builder-0.7.1.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.7.0/cat.kittyn.avatar-builder-0.7.0.zip",
                 "https://github.com/kittynXR/kittyn-vpm/releases/download/kat-v0.6.0/cat.kittyn.avatar-builder-0.6.0.zip",
