@@ -97,3 +97,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   for (let i = 0; i < 8; i++) setTimeout(bubble, i * 250);
   setInterval(bubble, 900);
 }
+
+// The guides' pages are kept for hours on the way here. With the hour behind the address, people get the newest patch notes.
+for (const a of document.querySelectorAll('a[href]')) {
+  if (/^(kat|kiss|knead|kds)\.kittyn\.cat$/.test(a.hostname) && !a.search) a.search = '?' + Math.floor(Date.now() / 36e5);
+}
